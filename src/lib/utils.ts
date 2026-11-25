@@ -1,9 +1,6 @@
-import type { Option } from "@/types/common";
+import { clsx, type ClassValue } from "clsx"
+import { twMerge } from "tailwind-merge"
 
-export const isOption = (value: unknown): value is Option =>
-  typeof value === "object" &&
-  value !== null &&
-  "name" in value &&
-  "label" in value &&
-  typeof (value as Option).name === "string" &&
-  typeof (value as Option).label === "string";
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs))
+}

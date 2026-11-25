@@ -1,3 +1,3 @@
-export function AppError() {
+export function Error() {
   return <></>;
 }

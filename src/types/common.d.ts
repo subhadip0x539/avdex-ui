@@ -1,16 +1,18 @@
-export type Measurements = {
-  chest: number;
-  waist: number;
-  hips: number;
-};
-
-export type Site = {
-  id: string;
-  name: string;
-  url: string;
-};
+import type { Operator } from "@/constants/operator.const";
+import type { Order } from "@/constants/order.const";
 
 export type Option = {
+  code: string;
   name: string;
-  label: string;
+};
+
+export type Filter = {
+  field: string;
+  operator: Operator;
+  values: unknown[];
+};
+
+export type Sort = {
+  by: string;
+  order: Order;
 };

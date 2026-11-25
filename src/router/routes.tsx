@@ -1,35 +1,43 @@
-import type { RouteObject } from "react-router-dom";
+import { type RouteObject } from "react-router-dom";
 import { AppLayout } from "@/app/layout";
-import { AppError } from "@/app/error";
+import { Error } from "@/app/error";
 import { PortalLayout } from "@/app/portal/layout";
+import { LoginLayout } from "@/app/login/layout";
+import { DexLayout } from "@/app/portal/dex/layout";
 
 export const routes: RouteObject[] = [
   {
     path: "app",
     element: <AppLayout />,
-    errorElement: <AppError />,
+    errorElement: <Error />,
     children: [
+      {
+        path: "login",
+        element: <LoginLayout />,
+        children: [
+          {
+            path: "",
+            async lazy() {
+              const { Login } = await import("@/app/login/page");
+              return { Component: Login };
+            },
+          },
+        ],
+      },
       {
         path: "portal",
         element: <PortalLayout />,
         children: [
           {
-            path: "artifacts",
+            path: ":dexId",
+            element: <DexLayout />,
             children: [
               {
-                path: "",
+                path: "artifacts",
                 async lazy() {
-                  const { ArtifactsPage } =
-                    await import("@/app/portal/artifacts/page");
-                  return { Component: ArtifactsPage };
-                },
-              },
-              {
-                path: ":id",
-                async lazy() {
-                  const { ArtifactsIdPage } =
-                    await import("@/app/portal/artifacts/id/page");
-                  return { Component: ArtifactsIdPage };
+                  const { Artifacts } =
+                    await import("@/app/portal/dex/artifacts/page");
+                  return { Component: Artifacts };
                 },
               },
             ],
@@ -37,5 +45,9 @@ export const routes: RouteObject[] = [
         ],
       },
     ],
+  },
+  {
+    path: "*",
+    element: <Error />,
   },
 ];

@@ -2,6 +2,7 @@ import {
   QueryClient,
   QueryClientProvider as ReactQueryClientProvider,
   useQueryClient as useReactQueryClient,
+  useQuery,
 } from "@tanstack/react-query";
 
 interface QueryClientProviderProps {
@@ -33,3 +34,5 @@ export function useQueryClient(): QueryClient {
 
   return queryClient;
 }
+
+export { useQuery };

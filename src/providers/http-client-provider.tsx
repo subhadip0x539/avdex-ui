@@ -1,10 +1,9 @@
 import { useConfig } from "./config-provider";
 import { createContext, useContext } from "react";
-import { HttpClient } from "@/lib/http-client";
+import { HttpClient } from "@/lib/httpc";
 
 export interface IThemeProviderProps {
   children: React.ReactNode;
-  client?: HttpClient;
 }
 
 const initialState = new HttpClient();
@@ -12,13 +11,12 @@ const initialState = new HttpClient();
 export const HttpClientContext = createContext<HttpClient>(initialState);
 
 export function HttpClientProvider(props: Readonly<IThemeProviderProps>) {
-  const { children, client } = props;
+  const { children } = props;
   const config = useConfig();
 
   return (
     <HttpClientContext.Provider
       value={
-        client ||
         new HttpClient({
           baseURL: config.api.baseURL,
         })
