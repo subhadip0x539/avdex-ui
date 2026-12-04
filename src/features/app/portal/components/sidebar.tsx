@@ -11,7 +11,9 @@ export function Sidebar() {
 
   return (
     <aside className={cn("border-r min-w-64 h-full flex flex-col")}>
-      <Banner />
+      <div className="h-16 flex items-center border-b px-4">
+        <Banner />
+      </div>
       <div className="flex flex-col flex-1">
         <DexList
           selectedId={dexId}

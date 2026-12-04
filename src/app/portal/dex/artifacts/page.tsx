@@ -9,11 +9,11 @@ export function Artifacts() {
     if (isLoading) return <LoadingOverlay />
 
     return (
-        <div className="flex flex-col h-full">
-            <div className="p-4">
+        <div className="h-full overflow-y-auto pb-4">
+            <div className="sticky top-0 z-10 bg-background p-4 hidden md:block">
                 <Header />
             </div>
-            <div className="flex-1 min-h-0 overflow-y-auto pl-4 py-4 pr-2 scrollbar-gutter-stable">
+            <div className="px-4">
                 <ArtifactGrid data={artifacts} />
             </div>
         </div>

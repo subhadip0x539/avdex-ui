@@ -1,18 +1,12 @@
 import { cn } from "@/lib/utils";
 import type { Dex } from "@/types/domain";
 import { CreateDex } from "./create-dex";
-import { DatabaseSearch } from "lucide-react";
+import { DexIcon } from "@/components/common/dex-icon";
 
 export interface DexListProps {
   selectedId?: string;
   dexs?: Dex[];
   onClick?: (dex: Dex) => void;
-}
-
-export function DexIcon({ color }: { color: string }) {
-  return (
-    <DatabaseSearch style={{ color }} size={18} />
-  );
 }
 
 export function DexList(props: DexListProps) {
