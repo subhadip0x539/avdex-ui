@@ -30,7 +30,6 @@ function ArtifactCard({ artifact, onClick }: { artifact: Artifact, onClick?: (a:
                 />
             ) : (
                 <div className="absolute inset-0 flex items-center justify-center bg-muted text-muted-foreground">
-                    <ImageOff className="size-8" />
                 </div>
             )}
             <div className="absolute inset-0 bg-linear-to-t from-black via-black/25 to-transparent" />
