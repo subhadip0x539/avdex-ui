@@ -29,7 +29,7 @@ export function Dialog(props: DialogProps) {
       <DialogContent showCloseButton={false} className="rounded-sm">
         <DialogHeader>
           <div className="flex items-center justify-between">
-            {title && <DialogTitle className="text-sm">{title}</DialogTitle>}
+            {title && <DialogTitle className="text-md">{title}</DialogTitle>}
             <Button
               variant="ghost"
               size="icon"

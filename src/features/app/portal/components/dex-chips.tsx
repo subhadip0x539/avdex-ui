@@ -29,7 +29,6 @@ export function DexChips(props: DexListProps) {
                     {e.name}
                 </Button>
             ))}
-
         </div>
     );
 }

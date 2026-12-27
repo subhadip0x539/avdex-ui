@@ -14,7 +14,6 @@ export type Request = {
     image: string;
     reference: string;
     dex_id: string;
-    sites: { name: string; url: string }[];
     extra: Record<string, string>;
   };
 };

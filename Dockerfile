@@ -17,10 +17,13 @@ ENV VITE_AUTH_REFRESH_WINDOW_MS=${AUTH_REFRESH_WINDOW_MS}
 
 RUN npm run build
 
-FROM alpine:latest
 
-WORKDIR /app
+FROM nginx:alpine AS production
 
-FROM nginx:alpine
+COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY --from=build /app/dist /usr/share/nginx/html
+
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

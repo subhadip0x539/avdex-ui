@@ -1,4 +1,4 @@
-import { CreateArtifact } from "./create-artifact";
+import { CreateArtifact } from "@/features/app/portal/components/create-artifact";
 
 export function Header() {
     return (

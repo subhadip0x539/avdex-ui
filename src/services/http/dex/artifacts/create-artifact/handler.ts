@@ -27,7 +27,6 @@ export type Params = {
   image: string;
   reference: string;
   dexId: string;
-  sites: { name: string; url: string }[];
   extra: Record<string, string>;
 };
 

@@ -5,6 +5,7 @@ import { useCleanup } from "@/features/app/portal/hooks/use-cleanup";
 import { LoadingOverlay } from "@/components/common/loading-overlay";
 import { Appbar } from "@/features/app/portal/components/appbar";
 import { Toolbar } from "@/features/app/portal/components/toolbar";
+import { Action } from "@/features/app/portal/components/action";
 
 export function PortalLayout() {
   const { isLoading } = useQueries();
@@ -27,6 +28,7 @@ export function PortalLayout() {
           <Outlet />
         </main>
       </div>
+      <Action />
     </div>
   );
 }
