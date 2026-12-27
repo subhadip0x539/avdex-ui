@@ -16,3 +16,10 @@ export type Sort = {
   by: string;
   order: Order;
 };
+
+export type Ctrl = Partial<{
+  search: {
+    name: string;
+    value: string;
+  };
+}>;

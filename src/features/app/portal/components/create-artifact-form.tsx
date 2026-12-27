@@ -6,7 +6,9 @@ import { useReferenceSelector } from "@/store/reference.slice";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Plus, Trash2 } from "lucide-react";
 import { useFieldArray, useForm } from "react-hook-form";
+import { useParams } from "@/providers/router-provider";
 import z from "zod";
+import { useEffect } from "react";
 
 export const FormSchema = z.object({
     name: z.string().min(1, "Name is required"),
@@ -33,6 +35,8 @@ export interface CreateArtifactFormProps {
 export function CreateArtifactForm(props: CreateArtifactFormProps) {
     const { onSubmit, isPending, defaultValues } = props
 
+    const { dexId } = useParams();
+
     const { dexs } = useReferenceSelector()
 
     const form = useForm<z.infer<typeof FormSchema>>({
@@ -40,6 +44,20 @@ export function CreateArtifactForm(props: CreateArtifactFormProps) {
         defaultValues,
         mode: 'onSubmit'
     });
+
+    useEffect(() => {
+        if (!dexId) return;
+
+        const dex = Object.values(dexs).find(d => d.id === dexId);
+
+        if (dex) {
+            form.setValue("dex", {
+                code: dex.id,
+                name: dex.name,
+            });
+        }
+    }, [dexId, dexs]);
+
 
     const {
         fields: extraFields,

@@ -1,8 +1,12 @@
 import { queryKey } from "@/constants/query-key.const";
 import { useGetArtifactsQuery } from "@/services/http/dex/artifacts/get-artifacts/handler";
+import type { Ctrl } from "@/types/common";
+import { sf } from "@/lib/utils";
 import { useParams } from "react-router-dom";
 
-export const useQueries = () => {
+export const useQueries = (ctrl: Ctrl = {}) => {
+  const { search } = ctrl;
+
   const { dexId } = useParams();
 
   const {
@@ -10,13 +14,13 @@ export const useQueries = () => {
     isLoading: isGetArtifactsLoading,
     isRefetching: isGetArtifactsRefetching,
   } = useGetArtifactsQuery(
-    { dexId },
+    { dexId, filters: [...sf(search)] },
     {
       queryKey: [
         queryKey.APP,
         queryKey.DEX_ARTIFACTS,
         queryKey.DEX_ARTIFACTS_GET_ARTIFACTS,
-        { dexId },
+        { dexId, search },
       ],
     },
   );

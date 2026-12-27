@@ -25,13 +25,12 @@ export const getArtifacts = async (httpc: HttpClient, request: Request) => {
 export type Data = Awaited<ReturnType<typeof getArtifacts>>;
 
 export type Params = {
+  filters?: Filter[];
   dexId?: string;
 };
 
 export const payload = (params: Params): Request => {
-  const { dexId } = params;
-
-  const filters: Filter[] = [];
+  const { dexId, filters = [] } = params;
 
   if (dexId) {
     filters.push({
@@ -63,6 +62,7 @@ export const useGetArtifactsQuery = (
     queryKey,
     queryFn: () => getArtifacts(httpc, payload(params)),
     enabled,
+    placeholderData: (prev) => prev,
   });
 
   useEffect(() => {
